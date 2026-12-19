@@ -26,7 +26,8 @@ Um caça-níquel em HTML, CSS e JavaScript puro, feito para **mostrar por que a 
 
 - **RTP (retorno ao jogador):** o jogo devolve cerca de 91% do que é apostado. Os outros 9% são a vantagem da casa. O valor foi calibrado e medido em 2 milhões de giros simulados.
 - **Perda disfarçada de vitória:** cerca de 73% dos giros mostram algum ganho, com luzes e som de vitória, mas só cerca de 20% devolvem mais do que foi apostado. O jogo avisa quando isso acontece.
-- **Programação da casa:** botões para trocar o RTP (99%, 91%, 75%, 50%) e ver o efeito.
+- **Modo "a casa sempre ganha" (padrão):** a máquina ainda acende e comemora, mas nenhum giro devolve mais do que foi apostado e o bônus nunca sai. O saldo só desce.
+- **Programação da casa:** botões para trocar para um RTP (99%, 91%, 75%, 50%) e comparar.
 - **Simulação de 10.000 giros:** um gráfico mostra o saldo de um ou de cinco jogadores ao longo do tempo.
 
 ## Mecânica

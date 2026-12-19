@@ -33,7 +33,7 @@ function sortear() {
 /* "Programação da casa": a tabela base devolve ~91% (medido em 2 milhões de giros).
    Como o pagamento escala de forma linear, k = RTP desejado / 91. Quem define isso é o dono da máquina. */
 const RTP_BASE = 91;
-const CASA = {rtp: 91, k: 1};
+const CASA = {rtp: 91, k: 1, sempre: true}; // sempre: modo "a casa sempre ganha" (padrão)
 
 // "ways": símbolo presente em colunas consecutivas a partir da esquerda
 function avaliar(g, aposta) {
@@ -57,7 +57,20 @@ function avaliar(g, aposta) {
 }
 
 // Um giro completo com cascatas. Devolve cada etapa para a animação.
+/* Modo "a casa sempre ganha": sorteia de novo até sair um giro que devolva
+   MENOS do que foi apostado e sem bônus. A máquina ainda comemora os "ganhos",
+   mas o saldo sempre desce: perda disfarçada de vitória em 100% dos giros. */
 function girar(aposta, multInicial = 1) {
+  if (!CASA.sempre) return girarBruto(aposta, multInicial);
+  let r;
+  for (let i = 0; i < 300; i++) {
+    r = girarBruto(aposta, multInicial);
+    if (r.total < aposta && r.bau < 3) return r;
+  }
+  return girarBruto(0, multInicial); // garantia: ganho zero
+}
+
+function girarBruto(aposta, multInicial = 1) {
   let g = Array.from({length: COLS}, () => Array.from({length: ROWS}, sortear));
   let m = multInicial, total = 0; const etapas = [];
   for (;;) {
@@ -364,10 +377,17 @@ rotuloSom();
 $('som').onclick = () => { SFX.alternar(); rotuloSom(); };
 
 // programação da casa (RTP)
+const TEXTO_SEMPRE = 'Modo atual: a casa sempre ganha. A máquina ainda acende e comemora, mas nenhum giro devolve mais do que você apostou e o bônus nunca sai. O saldo só desce.';
+$('casaOut').textContent = TEXTO_SEMPRE;
 document.querySelectorAll('#casa button').forEach(b => b.onclick = () => {
-  CASA.rtp = +b.dataset.rtp; CASA.k = CASA.rtp / RTP_BASE;
   document.querySelectorAll('#casa button').forEach(x => x.classList.toggle('on', x === b));
-  $('casaOut').textContent = `A cada 100 fichas apostadas, a máquina devolve ${CASA.rtp} e fica com ${100 - CASA.rtp}. Em 10.000 giros de 1 ficha, a perda esperada é de ${(100 - CASA.rtp) * 100} fichas.`;
+  if (b.dataset.rtp === 'sempre') {
+    CASA.sempre = true; CASA.rtp = 91; CASA.k = 1;
+    $('casaOut').textContent = TEXTO_SEMPRE;
+  } else {
+    CASA.sempre = false; CASA.rtp = +b.dataset.rtp; CASA.k = CASA.rtp / RTP_BASE;
+    $('casaOut').textContent = `A cada 100 fichas apostadas, a máquina devolve ${CASA.rtp} e fica com ${100 - CASA.rtp}. Em 10.000 giros de 1 ficha, a perda esperada é de ${(100 - CASA.rtp) * 100} fichas.`;
+  }
   tabela();
 });
 tabela();

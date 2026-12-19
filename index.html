@@ -77,10 +77,11 @@
   <p>Ela não decide “agora você perde”. O que o dono programa é a <b>porcentagem que volta</b> (RTP) ao longo de milhares de giros, ajustando a tabela de pagamentos e a frequência dos símbolos. Neste jogo, <b>cerca de 73% dos giros mostram algum ganho</b>, com luzes e som de vitória, mas só <b>cerca de 20% devolvem mais do que você apostou</b>. O resto é <b>perda disfarçada de vitória</b>: a máquina comemora, e você sai com menos.</p>
 
   <h3>Programação da casa</h3>
-  <p>Troque o RTP e rode a simulação para ver o efeito. Com 99%, a casa ainda ganha 1% de tudo que é apostado. Abaixo de 100%, quem joga por bastante tempo sempre perde.</p>
+  <p>O jogo começa no modo <b>Casa sempre ganha</b>: nenhum giro devolve mais do que foi apostado, mesmo com luzes e som de vitória. Troque para um RTP e rode a simulação para comparar. Com 99%, a casa ainda fica com 1% de tudo que é apostado. Abaixo de 100%, quem joga por bastante tempo sempre perde.</p>
   <div class="simrow" id="casa" role="group" aria-label="RTP da máquina">
+    <button class="btn ghost on" data-rtp="sempre">Casa sempre ganha</button>
     <button class="btn ghost" data-rtp="99">99%</button>
-    <button class="btn ghost on" data-rtp="91">91% (padrão)</button>
+    <button class="btn ghost" data-rtp="91">91%</button>
     <button class="btn ghost" data-rtp="75">75%</button>
     <button class="btn ghost" data-rtp="50">50%</button>
   </div>

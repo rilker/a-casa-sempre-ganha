@@ -318,10 +318,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <p>Ela não decide “agora você perde”. O que o dono programa é a <b>porcentagem que volta</b> (RTP) ao longo de milhares de giros, ajustando a tabela de pagamentos e a frequência dos símbolos. Neste jogo, <b>cerca de 73% dos giros mostram algum ganho</b>, com luzes e som de vitória, mas só <b>cerca de 20% devolvem mais do que você apostou</b>. O resto é <b>perda disfarçada de vitória</b>: a máquina comemora, e você sai com menos.</p>
 
   <h3>Programação da casa</h3>
-  <p>Troque o RTP e rode a simulação para ver o efeito. Com 99%, a casa ainda ganha 1% de tudo que é apostado. Abaixo de 100%, quem joga por bastante tempo sempre perde.</p>
+  <p>O jogo começa no modo <b>Casa sempre ganha</b>: nenhum giro devolve mais do que foi apostado, mesmo com luzes e som de vitória. Troque para um RTP e rode a simulação para comparar. Com 99%, a casa ainda fica com 1% de tudo que é apostado. Abaixo de 100%, quem joga por bastante tempo sempre perde.</p>
   <div class="simrow" id="casa" role="group" aria-label="RTP da máquina">
+    <button class="btn ghost on" data-rtp="sempre">Casa sempre ganha</button>
     <button class="btn ghost" data-rtp="99">99%</button>
-    <button class="btn ghost on" data-rtp="91">91% (padrão)</button>
+    <button class="btn ghost" data-rtp="91">91%</button>
     <button class="btn ghost" data-rtp="75">75%</button>
     <button class="btn ghost" data-rtp="50">50%</button>
   </div>
@@ -540,7 +541,7 @@ function sortear() {
 /* "Programação da casa": a tabela base devolve ~91% (medido em 2 milhões de giros).
    Como o pagamento escala de forma linear, k = RTP desejado / 91. Quem define isso é o dono da máquina. */
 const RTP_BASE = 91;
-const CASA = {rtp: 91, k: 1};
+const CASA = {rtp: 91, k: 1, sempre: true}; // sempre: modo "a casa sempre ganha" (padrão)
 
 // "ways": símbolo presente em colunas consecutivas a partir da esquerda
 function avaliar(g, aposta) {
@@ -564,7 +565,20 @@ function avaliar(g, aposta) {
 }
 
 // Um giro completo com cascatas. Devolve cada etapa para a animação.
+/* Modo "a casa sempre ganha": sorteia de novo até sair um giro que devolva
+   MENOS do que foi apostado e sem bônus. A máquina ainda comemora os "ganhos",
+   mas o saldo sempre desce: perda disfarçada de vitória em 100% dos giros. */
 function girar(aposta, multInicial = 1) {
+  if (!CASA.sempre) return girarBruto(aposta, multInicial);
+  let r;
+  for (let i = 0; i < 300; i++) {
+    r = girarBruto(aposta, multInicial);
+    if (r.total < aposta && r.bau < 3) return r;
+  }
+  return girarBruto(0, multInicial); // garantia: ganho zero
+}
+
+function girarBruto(aposta, multInicial = 1) {
   let g = Array.from({length: COLS}, () => Array.from({length: ROWS}, sortear));
   let m = multInicial, total = 0; const etapas = [];
   for (;;) {
@@ -871,10 +885,17 @@ rotuloSom();
 $('som').onclick = () => { SFX.alternar(); rotuloSom(); };
 
 // programação da casa (RTP)
+const TEXTO_SEMPRE = 'Modo atual: a casa sempre ganha. A máquina ainda acende e comemora, mas nenhum giro devolve mais do que você apostou e o bônus nunca sai. O saldo só desce.';
+$('casaOut').textContent = TEXTO_SEMPRE;
 document.querySelectorAll('#casa button').forEach(b => b.onclick = () => {
-  CASA.rtp = +b.dataset.rtp; CASA.k = CASA.rtp / RTP_BASE;
   document.querySelectorAll('#casa button').forEach(x => x.classList.toggle('on', x === b));
-  $('casaOut').textContent = `A cada 100 fichas apostadas, a máquina devolve ${CASA.rtp} e fica com ${100 - CASA.rtp}. Em 10.000 giros de 1 ficha, a perda esperada é de ${(100 - CASA.rtp) * 100} fichas.`;
+  if (b.dataset.rtp === 'sempre') {
+    CASA.sempre = true; CASA.rtp = 91; CASA.k = 1;
+    $('casaOut').textContent = TEXTO_SEMPRE;
+  } else {
+    CASA.sempre = false; CASA.rtp = +b.dataset.rtp; CASA.k = CASA.rtp / RTP_BASE;
+    $('casaOut').textContent = `A cada 100 fichas apostadas, a máquina devolve ${CASA.rtp} e fica com ${100 - CASA.rtp}. Em 10.000 giros de 1 ficha, a perda esperada é de ${(100 - CASA.rtp) * 100} fichas.`;
+  }
   tabela();
 });
 tabela();
