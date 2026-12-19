@@ -1,8 +1,26 @@
-# Fiesta Cascata — simulador educativo de caça-níquel
+# Jogo do Azar — simulador educativo de caça-níquel
 
-**Jogue aqui:** https://rilker.github.io/fiesta-cascata/
+**Jogue aqui:** https://rilker.github.io/jogo-do-azar/
 
 Um caça-níquel em HTML, CSS e JavaScript puro, feito para **mostrar por que a casa sempre ganha**. Usa apenas fichas fictícias: não há dinheiro real, cadastro nem pagamento.
+
+<p align="center">
+  <img src="prints/1-tela-inicial.png" alt="Tela inicial do jogo" width="720">
+</p>
+
+## Prints
+
+| Rolos girando | Linhas de vitória |
+|---|---|
+| <img src="prints/2-rolos-girando.png" alt="Rolos girando"> | <img src="prints/3-linhas-de-vitoria.png" alt="Linhas ligando os símbolos premiados"> |
+
+| Grande vitória | No celular |
+|---|---|
+| <img src="prints/4-grande-vitoria.png" alt="Celebração de grande vitória"> | <img src="prints/6-celular.png" alt="Jogo na tela do celular" width="300"> |
+
+**Parte educativa:** RTP, perda disfarçada de vitória, programação da casa e simulação de 5 jogadores.
+
+<img src="prints/5-parte-educativa.png" alt="Parte educativa com gráfico da simulação" width="720">
 
 ## O que o projeto ensina
 
@@ -44,6 +62,7 @@ sfx.js       sons (Web Audio) e partículas (canvas)
 img/         imagens dos símbolos
 arte.png     cenário de fundo
 dist/        versão em arquivo único
+prints/      imagens deste README
 ```
 
 ---
