@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiesta Cascata — simulador educativo</title>
+<meta name="claude:search" content="Simulador educativo de caça-níquel com tema de festa de rua à noite, bandeirinhas, luzes e moldura de madeira, grade 5x4 com cascatas, multiplicador e rodadas grátis, jogado com fichas fictícias. Um painel mostra a matemática da casa: RTP, vantagem da casa e simulação de milhares de giros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<main class="phone">
+  <section class="scene">
+    <div class="hud"><span>Fiesta Cascata</span><span id="clock">--:--</span></div>
+    <div class="bunting" aria-hidden="true"></div>
+    <div id="multBox" class="medal">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <g fill="#ff3d7f" id="rays"></g>
+        <circle cx="50" cy="50" r="38" fill="#ffd23f" stroke="#a0461e" stroke-width="3"/>
+        <circle cx="50" cy="50" r="30" fill="#e8336d" stroke="#fff6" stroke-width="3"/>
+      </svg>
+      <b>×<span id="mult">1</span></b>
+    </div>
+  </section>
+
+  <div class="plaque"><span>Fiesta</span><small>Cascata</small></div>
+
+  <div class="frame">
+    <div class="lights" aria-hidden="true"></div>
+    <div id="grid" class="grid" aria-label="Grade de símbolos"></div>
+    <svg id="linhas" class="linhas" aria-hidden="true"></svg>
+    <div id="overlay" class="overlay" hidden title="Clique para pular">
+      <div class="raios" aria-hidden="true"></div>
+      <div class="brilhos" aria-hidden="true"></div>
+      <span id="ovMult" class="ovmult">×1</span>
+      <strong id="ovText" class="ovtitulo">GRANDE<br>VITÓRIA!</strong>
+      <div class="ovplaca"><em id="ovVal">+0,00</em></div>
+      <small class="ovfichas">FICHAS!</small>
+    </div>
+  </div>
+
+  <div class="ribbon"><span id="winBar">Junte 3+ símbolos iguais da esquerda para a direita</span></div>
+
+  <section class="stage">
+    <div id="freeBox" class="freepanel" hidden>
+      <span>Rodada Grátis<br>Restante</span><b id="freeLeft">0</b>
+    </div>
+    <div id="winBig" class="winbig"><strong id="winTitle">Total de ganhos</strong><b id="win">0,00</b><small>fichas</small></div>
+  </section>
+
+  <div class="meters">
+    <div><i>Saldo</i><b id="balance">1.000,00</b></div>
+    <div><i>Aposta <button id="allin" class="tudo" title="Apostar todo o saldo">tudo</button></i><input id="bet" inputmode="decimal" value="1,00" aria-label="Valor da aposta"></div>
+    <div><i>Fichas</i><b>fictícias</b></div>
+  </div>
+
+  <div class="controls">
+    <button id="turbo" class="round small" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Turbo</button>
+    <button id="minus" class="round" aria-label="Diminuir aposta">−</button>
+    <button id="spin" class="spin" aria-label="Girar"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.7 10h-2.1A6 6 0 1 1 12 6c1.7 0 3.2.7 4.2 1.8L13 11h7V4l-2.4 2.4A8 8 0 0 0 12 4z"/></svg></button>
+    <button id="plus" class="round" aria-label="Aumentar aposta">+</button>
+    <button id="auto" class="round small">Auto</button>
+  </div>
+  <div class="under">
+    <button id="som" class="link">Som: ligado</button>
+    <button id="reset" class="link">Recarregar 1.000 fichas</button>
+  </div>
+</main>
+
+<aside class="lesson">
+  <h2>A casa sempre ganha no longo prazo</h2>
+  <p>Cada giro é sorteado de forma independente. O jogo devolve, em média, cerca de <b>91%</b> do que é apostado (o <b>RTP</b>). Os outros <b>9%</b> são a vantagem da casa: em 10.000 giros de 1 ficha, a expectativa é perder perto de 900 fichas. Os multiplicadores e as rodadas grátis só deixam os ganhos raros mais chamativos; eles já estão incluídos nessa conta.</p>
+  <h3>A máquina não erra “de propósito” a cada giro</h3>
+  <p>Ela não decide “agora você perde”. O que o dono programa é a <b>porcentagem que volta</b> (RTP) ao longo de milhares de giros, ajustando a tabela de pagamentos e a frequência dos símbolos. Neste jogo, <b>cerca de 73% dos giros mostram algum ganho</b>, com luzes e som de vitória, mas só <b>cerca de 20% devolvem mais do que você apostou</b>. O resto é <b>perda disfarçada de vitória</b>: a máquina comemora, e você sai com menos.</p>
+
+  <h3>Programação da casa</h3>
+  <p>Troque o RTP e rode a simulação para ver o efeito. Com 99%, a casa ainda ganha 1% de tudo que é apostado. Abaixo de 100%, quem joga por bastante tempo sempre perde.</p>
+  <div class="simrow" id="casa" role="group" aria-label="RTP da máquina">
+    <button class="btn ghost" data-rtp="99">99%</button>
+    <button class="btn ghost on" data-rtp="91">91% (padrão)</button>
+    <button class="btn ghost" data-rtp="75">75%</button>
+    <button class="btn ghost" data-rtp="50">50%</button>
+  </div>
+  <p id="casaOut" class="note">A cada 100 fichas apostadas, a máquina devolve 91 e fica com 9.</p>
+
+  <h3>Sua sessão</h3>
+  <div class="stats">
+    <div><small>Giros</small><b id="sSpins">0</b></div>
+    <div><small>Apostado</small><b id="sBet">0</b></div>
+    <div><small>Devolvido</small><b id="sWon">0</b></div>
+    <div><small>RTP real</small><b id="sRtp">—</b></div>
+  </div>
+  <h3>Simulação rápida</h3>
+  <p>Um jogador começa com 1.000 fichas e aposta 1 por giro. Veja o que acontece com o saldo.</p>
+  <div class="simrow">
+    <button id="sim" class="btn">Simular 10.000 giros</button>
+    <button id="sim5" class="btn ghost">5 jogadores</button>
+  </div>
+  <canvas id="chart" height="220"></canvas>
+  <p id="simOut" class="simout">Clique para simular.</p>
+  <h3>Tabela de pagamentos (× aposta)</h3>
+  <div id="paytable" class="paytable"></div>
+  <p class="note">O valor é multiplicado pelo número de combinações (“ways”) e pelo multiplicador, que sobe +1 a cada cascata. 3 caveiras ou mais dão 8 rodadas grátis, e nelas o multiplicador não zera.</p>
+</aside>
+<script src="sfx.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
