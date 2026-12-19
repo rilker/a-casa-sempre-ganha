@@ -1,6 +1,6 @@
-# Jogo do Azar — simulador educativo de caça-níquel
+# A Casa Sempre Ganha — simulador educativo de caça-níquel
 
-**Jogue aqui:** https://rilker.github.io/jogo-do-azar/
+**Jogue aqui:** https://rilker.github.io/a-casa-sempre-ganha/
 
 Um caça-níquel em HTML, CSS e JavaScript puro, feito para **mostrar por que a casa sempre ganha**. Usa apenas fichas fictícias: não há dinheiro real, cadastro nem pagamento.
 

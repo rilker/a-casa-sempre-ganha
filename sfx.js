@@ -1,7 +1,7 @@
 /* ===== Sons sintetizados (Web Audio) e efeitos visuais — tudo gerado no código ===== */
 {
 let ctx = null, master = null, mudo = false;
-try { mudo = localStorage.getItem('azar-mudo') === '1'; } catch (e) {}
+try { mudo = localStorage.getItem('casa-mudo') === '1'; } catch (e) {}
 
 function audio() {
   if (!ctx) {
@@ -39,7 +39,7 @@ const ESCALA = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760]; // penta
 
 window.SFX = {
   get mudo() { return mudo; },
-  alternar() { mudo = !mudo; try { localStorage.setItem('azar-mudo', mudo ? '1' : '0'); } catch (e) {} if (!mudo) this.moeda(); return mudo; },
+  alternar() { mudo = !mudo; try { localStorage.setItem('casa-mudo', mudo ? '1' : '0'); } catch (e) {} if (!mudo) this.moeda(); return mudo; },
 
   // roleta girando: cliques que vão desacelerando
   giro(rapido) {
